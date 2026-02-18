@@ -11,7 +11,7 @@ const ChatWindow = ({ messages, onSend, isConnected }: Props) => {
   return (
     <div className="chat-window">
       <header className="chat-header">
-        <span className="title">Chat</span>
+        <span className="title">Group Chat</span>
         <span className={`status-${isConnected ? "online" : "offline"}`}>
           {isConnected ? "Online" : "Offline"}
         </span>
