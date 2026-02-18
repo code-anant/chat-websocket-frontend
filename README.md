@@ -1,73 +1,159 @@
-# React + TypeScript + Vite
+# 🚀 WebSocket Chat Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### React + TypeScript + Vite
 
-Currently, two official plugins are available:
+A real-time chat frontend built using **React**, **TypeScript**, and **Vite**, powered by the native **WebSocket API** for low-latency, bidirectional communication.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This application connects to a Node.js WebSocket server and enables instant message broadcasting between multiple clients.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📌 Overview
 
-## Expanding the ESLint configuration
+This project demonstrates:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Persistent WebSocket connection handling
+- Real-time UI updates
+- Type-safe architecture using TypeScript
+- Optimized Vite build setup
+- Clean and scalable folder structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🏗️ Architecture
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+React (Vite + TS)
+        │
+        │ ws://localhost:8080
+        ▼
+Node.js WebSocket Server
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Communication Flow
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Client initializes WebSocket connection on mount.
+2. Server upgrades HTTP connection to WebSocket.
+3. Persistent TCP connection is established.
+4. Messages are exchanged in real time.
+5. UI updates instantly via React state.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 🛠 Tech Stack
+
+| Layer     | Technology |
+| --------- | ---------- |
+| Framework | React 18   |
+| Language  | TypeScript |
+| Bundler   | Vite       |
+| Protocol  | WebSocket  |
+| Styling   | CSS        |
+
+---
+
+## 📂 Project Structure
+
 ```
+src/
+│
+├── components/
+│   └── ChatWindow.tsx
+    └── MessageInput.tsx
+    └── MessageList.tsx
+│
+├── hooks/
+│   └── useWebSocket.ts
+│
+├── App.tsx
+├── main.tsx
+└── styles.css
+```
+
+---
+
+# ⚙️ Getting Started
+
+## 1️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+## 2️⃣ Run Development Server
+
+```bash
+npm run dev
+```
+
+Application runs at:
+
+```
+http://localhost:5173
+```
+
+⚠️ Make sure your backend WebSocket server is running at:
+
+```
+ws://localhost:8080
+```
+
+---
+
+# 🔌 WebSocket Implementation Example
+
+```tsx
+import ChatWindow from "./components/ChatWindow";
+import { useWebSocket } from "./hooks/useWebSocket";
+import "./styles.css";
+
+function App() {
+  const { messages, sendMessage, isConnected } = useWebSocket(
+    "ws://localhost:8080",
+  );
+
+  return (
+    <div className="app">
+      <ChatWindow
+        messages={messages}
+        onSend={sendMessage}
+        isConnected={isConnected}
+      />
+    </div>
+  );
+}
+
+export default App;
+```
+
+---
+
+# 📡 WebSocket Lifecycle Events
+
+| Event       | Description                              |
+| ----------- | ---------------------------------------- |
+| `onopen`    | Triggered when connection is established |
+| `onmessage` | Triggered when message is received       |
+| `onerror`   | Triggered on error                       |
+| `onclose`   | Triggered when connection closes         |
+
+---
+
+# 🧠 Engineering Concepts Demonstrated
+
+- Persistent TCP communication
+- Full-duplex messaging
+- Event-driven architecture
+- React lifecycle management (`useEffect`)
+- Stable socket reference (`useRef`)
+- Type safety with TypeScript
+- Fast HMR via Vite
+
+---
+
+# 🔐 Production Considerations
+
+- Use `wss://` instead of `ws://`
+- Add authentication (JWT)
+- Validate message schema
+- Centralize socket state for scaling
